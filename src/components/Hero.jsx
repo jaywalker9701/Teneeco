@@ -21,14 +21,6 @@ const Hero = () => {
         </a>
       </div>
 
-      <div className="hero-controls">
-        <button className="pause-btn">
-          <svg viewBox="0 0 24 24" width="24" height="24">
-            <rect x="6" y="4" width="4" height="16" fill="white" />
-            <rect x="14" y="4" width="4" height="16" fill="white" />
-          </svg>
-        </button>
-      </div>
     </section>
   );
 };

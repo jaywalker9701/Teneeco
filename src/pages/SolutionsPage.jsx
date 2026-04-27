@@ -77,7 +77,7 @@ const SolutionsPage = () => {
       <section className="contact-hero">
         <div className="container">
           <h1 className="hero-title">OUR SOLUTIONS</h1>
-          <p style={{ color: 'white', fontSize: '1.25rem', opacity: 0.9, maxWidth: '700px', marginTop: '2rem' }}>
+          <p className="solutions-hero-text">
             We are driving advancements in global mobility through four business groups, each a leader in their respective categories.
           </p>
         </div>
@@ -85,34 +85,24 @@ const SolutionsPage = () => {
 
       <section className="legal-content-section">
         <div className="container">
-          <div className="solutions-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '4rem' }}>
+          <div className="solutions-cards-grid">
             {categories.map((cat, idx) => (
-              <div key={idx} className="solution-card" style={{ 
-                position: 'relative', 
-                height: '500px', 
-                overflow: 'hidden',
-                borderRadius: '4px',
-                boxShadow: '0 10px 30px rgba(0,0,0,0.1)'
-              }}>
+              <div key={idx} className="solution-card">
                 <img 
                   src={cat.img} 
                   alt={cat.title} 
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
+                  className="solution-card-img"
                 />
-                <div style={{ 
-                  position: 'absolute', bottom: 0, left: 0, right: 0, padding: '3rem', 
-                  background: 'linear-gradient(transparent, rgba(0,29,52,0.95))', color: 'white' 
-                }}>
-                  <h2 style={{ fontSize: '2rem', fontWeight: '900', color: 'white', marginBottom: '1rem', textTransform: 'uppercase' }}>
+                <div className="solution-card-overlay">
+                  <h2 className="solution-card-title">
                     {cat.title}
                   </h2>
-                  <p style={{ marginBottom: '2.5rem', opacity: 0.9, lineHeight: '1.6' }}>{cat.desc}</p>
+                  <p className="solution-card-desc">{cat.desc}</p>
                   <Link 
                     to={`/product/${cat.slug || 'clean-air'}`} 
-                    className="btn-discover" 
-                    style={{ borderColor: '#C1D82F', color: '#C1D82F', textDecoration: 'none' }}
+                    className="btn-discover btn-secondary-outline"
                   >
-                    discover {cat.title.split(' ')[0]} <ChevronRight size={18} style={{ marginLeft: '10px' }} />
+                    discover {cat.title.split(' ')[0]} <ChevronRight size={18} className="icon-right" />
                   </Link>
                 </div>
               </div>

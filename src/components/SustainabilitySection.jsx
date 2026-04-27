@@ -21,14 +21,15 @@ const SustainabilitySection = () => {
         </div>
         
         <div className="sustainability-video-wrapper">
-          <img src={sustainabilityImg} alt="Sustainability" className="sustainability-image" />
-          <div className="video-play-overlay">
-            {/* Minimalistic play bar representation as seen in the image */}
-            <div className="video-controls-hint">
-              <span className="play-icon">▶</span>
-              <div className="progress-bar"></div>
-            </div>
-          </div>
+          <iframe
+            src="https://www.youtube.com/embed/ISpun9rztbk?autoplay=1&mute=1&loop=1&playlist=ISpun9rztbk&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0"
+            frameBorder="0"
+            allow="autoplay; encrypted-media"
+            allowFullScreen
+            title="Sustainability Video"
+            className="sustainability-video"
+          ></iframe>
+          <div className="video-overlay-blocker"></div>
         </div>
       </div>
     </section>

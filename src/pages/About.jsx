@@ -7,6 +7,7 @@ import {
   Trophy,
   ChevronRight
 } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
 
 const About = () => {
   const logos = [
@@ -35,6 +36,11 @@ const About = () => {
 
   return (
     <div className="about-page">
+      <Helmet>
+        <title>About Teneeco | Our Purpose and Values</title>
+        <meta name="description" content="Learn about Teneeco's mission, values, and leadership team. Discover how we are powering the future of transportation." />
+      </Helmet>
+
       {/* Hero Section */}
       <section 
         className="about-hero" 
@@ -44,13 +50,13 @@ const About = () => {
       >
         <div className="container">
           <div className="hero-content">
-            <h1 className="hero-title" style={{ textAlign: 'left' }}>POWERING WHAT'S NEXT</h1>
-            <p className="hero-subtitle" style={{ textAlign: 'left' }}>
+            <h1 className="hero-title">POWERING WHAT'S NEXT</h1>
+            <p className="hero-subtitle">
               With more than a century of innovation, Teneeco's pursuit of excellence is powered by a team who doesn't just adapt to change but accelerates it. And fueling that drive? Team Teneeco's collective focus on our purpose: to be the most trusted partner and the world's best manufacturer and distributor in the transportation industry.
             </p>
-            <div style={{ textAlign: 'left' }}>
-              <button className="btn-discover" style={{ border: '2px solid #C1D82F', background: 'transparent', color: '#C1D82F' }}>
-                read our story <ChevronRight size={20} style={{ marginLeft: '10px' }} />
+            <div className="hero-cta">
+              <button className="btn-discover btn-secondary-outline">
+                read our story <ChevronRight size={20} className="icon-right" />
               </button>
             </div>
           </div>
@@ -111,13 +117,13 @@ const About = () => {
       <section className="leadership-section">
         <div className="leadership-grid">
           <div className="leadership-content">
-            <h2 className="section-title" style={{ marginBottom: '1.5rem', lineHeight: '1', textAlign: 'left' }}>OUR LEADERSHIP <br/>TEAM. OUR EDGE.</h2>
-            <p style={{ fontSize: '1.1rem', color: '#555', marginBottom: '3rem', maxWidth: '500px', lineHeight: '1.6', textAlign: 'left' }}>
+            <h2 className="section-title">OUR LEADERSHIP <br/>TEAM. OUR EDGE.</h2>
+            <p className="leadership-text">
               Under the leadership of CEO Jim Voss, our leadership team is accelerating Teneeco's journey of becoming the most trusted partner and the world's best manufacturer and distributor in the transportation industry.
             </p>
-            <div style={{ textAlign: 'left' }}>
-              <button className="btn-discover" style={{ borderColor: '#0033A0', color: '#0033A0' }}>
-                meet our leaders <ChevronRight size={20} style={{ marginLeft: '10px' }} />
+            <div className="leadership-cta">
+              <button className="btn-discover btn-primary-outline">
+                meet our leaders <ChevronRight size={20} className="icon-right" />
               </button>
             </div>
           </div>
@@ -126,7 +132,6 @@ const About = () => {
               src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=1000" 
               alt="CEO Jim Voss" 
               className="leadership-image"
-              style={{ objectPosition: 'top center' }}
             />
           </div>
         </div>
@@ -136,12 +141,12 @@ const About = () => {
       <section className="impact-section">
         <div className="container">
           <div className="impact-header">
-            <div>
-              <span className="section-label" style={{ color: 'white', opacity: 0.8, textAlign: 'left' }}>OUR IMPACT</span>
-              <h2 className="section-title" style={{ color: 'white', margin: 0, textAlign: 'left' }}>2024 BY THE NUMBERS</h2>
+            <div className="impact-title-group">
+              <span className="section-label white-text">OUR IMPACT</span>
+              <h2 className="section-title white-text">2024 BY THE NUMBERS</h2>
             </div>
-            <button className="btn-discover" style={{ borderColor: '#C1D82F', color: '#C1D82F' }}>
-              learn more <ChevronRight size={20} style={{ marginLeft: '10px' }} />
+            <button className="btn-discover btn-secondary-outline">
+              learn more <ChevronRight size={20} className="icon-right" />
             </button>
           </div>
 
@@ -175,8 +180,16 @@ const About = () => {
           <div className="customers-grid">
             {logos.map((logo, index) => (
               <div key={index} className="customer-logo-box">
-                <img src={logo.url} alt={logo.name} title={logo.name} onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='block'; }} />
-                <span style={{ display: 'none', fontWeight: 'bold', color: '#999' }}>{logo.name}</span>
+                <img 
+                  src={logo.url} 
+                  alt={logo.name} 
+                  title={logo.name} 
+                  onError={(e) => { 
+                    e.target.style.display='none'; 
+                    e.target.nextSibling.style.display='block'; 
+                  }} 
+                />
+                <span className="logo-fallback">{logo.name}</span>
               </div>
             ))}
           </div>
