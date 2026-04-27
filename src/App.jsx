@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import CookieConsent from './components/CookieConsent';
 import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
 import About from './pages/About';
@@ -30,6 +31,7 @@ function App() {
     <HelmetProvider>
       <Router>
         <ScrollToTop />
+        <CookieConsent />
         <div className="app-wrapper">
           <Navbar />
           <Routes>
